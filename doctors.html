@@ -1,0 +1,3099 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Doctors | GJS Multi Specialty Hospital | Madhurawada, Visakhapatnam</title>
+  <meta name="description"
+    content="Meet our specialist doctors across our medical and surgical specialities at GJS Multi Specialty Hospital, Madhurawada, Visakhapatnam." />
+  <meta name="keywords"
+    content="GJS Hospital Doctors, Doctors in Madhurawada, Specialist Doctors Visakhapatnam, Dr Abhilash Jain Bhansali, Best Doctors Vizag" />
+  <meta name="author" content="GJS Multi Specialty Hospital" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Our Doctors | GJS Multi Specialty Hospital" />
+  <meta property="og:description"
+    content="Explore our specialist doctors across our medical and surgical departments at GJS Multi Specialty Hospital, Madhurawada, Visakhapatnam." />
+  <meta property="og:image" content="assets/images/hospital/doctor-profile.jpg" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/images/hospital-logo-emblem.png" type="image/svg+xml" />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="assets/aos.css" />
+  <script src="assets/aos.js"></script>
+  <script src="assets/lucide.min.js"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/output.css" />
+  <link rel="stylesheet" href="assets/style.css?v=20261124_doc5" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DEDICATED DOCTORS PAGE — ONE-BY-ONE EXECUTIVE DOCTOR CARDS IN A ROW
+       Matches the Exact Homepage Executive Doctor Card Design + Empty Photo State
+       ========================================================================== */
+    .doctors-hero-banner {
+      position: relative;
+      background: linear-gradient(135deg, #EDF3F9 0%, #FFFFFF 50%, #EAF4EE 100%);
+      overflow: hidden;
+      border-bottom: 1px solid #C8DDF0;
+    }
+
+    #doctor-directory-search {
+      padding-left: 2.85rem !important;
+      padding-right: 2.5rem !important;
+      border: 1.5px solid #BFD5EC !important;
+    }
+
+    #doctor-directory-search:focus {
+      border-color: #38AA4A !important;
+      box-shadow: 0 0 0 3px rgba(56, 170, 74, 0.18) !important;
+    }
+
+    .doc-search-icon-wrap {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: #0F375A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Constant Sticky Speciality Filter Bar (Always visible on scroll up/down with 0px gap below navbar) */
+    .doc-filter-bar-wrap {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 54px;
+      z-index: 45;
+      background: #FFFFFF;
+      border-top: 1px solid #E2E8F0;
+      border-bottom: 1px solid #D5E4F2;
+      box-shadow: 0 6px 18px -8px rgba(15, 55, 90, 0.14);
+    }
+
+    @media (min-width: 641px) {
+      .doc-filter-bar-wrap {
+        top: 80px;
+      }
+    }
+
+    .doc-filter-scroll {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 0.75rem 0.25rem;
+      scrollbar-width: thin;
+      scrollbar-color: #C8DDF0 transparent;
+    }
+
+    .doc-filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      white-space: nowrap;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0F375A;
+      background: #EDF3F9;
+      border: 1px solid #C8DDF0;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      flex-shrink: 0;
+    }
+
+    .doc-filter-pill:hover {
+      background: #E0ECF7;
+      border-color: #38AA4A;
+      transform: translateY(-1px);
+    }
+
+    .doc-filter-pill.active {
+      background: linear-gradient(135deg, #0F375A 0%, #26326C 100%);
+      color: #FFFFFF;
+      border-color: #0F375A;
+      box-shadow: 0 6px 16px -4px rgba(15, 55, 90, 0.35);
+    }
+
+    .doc-filter-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.35rem;
+      height: 1.35rem;
+      padding: 0 0.35rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: rgba(15, 55, 90, 0.12);
+      color: #0F375A;
+    }
+
+    .doc-filter-pill.active .doc-filter-count {
+      background: #38AA4A;
+      color: #FFFFFF;
+    }
+
+    /* One-by-One Stacked Executive Cards Container */
+    .doctors-one-by-one-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    /* Divided Specialization & Qualifications Detail Grid Inside Card */
+    .doc-divided-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .doc-divided-meta-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+    }
+
+    .doc-meta-box {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #C8DDF0;
+      border-left: 3.5px solid #38AA4A;
+      border-radius: 0.85rem;
+      padding: 0.75rem 1rem;
+      box-shadow: 0 2px 8px rgba(15, 55, 90, 0.04);
+    }
+
+    .doc-meta-box.doc-meta-qual {
+      border-left-color: #0F375A;
+    }
+
+    .doc-meta-label {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #64748B;
+      margin-bottom: 0.25rem;
+    }
+
+    .doc-meta-value {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #0F375A;
+      line-height: 1.35;
+    }
+
+    /* Empty Portrait Placeholder — "Doctor Photo Unavailable" */
+    .doc-photo-unavailable {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, #F8FBFF 0%, #EDF3F9 52%, #EAF4EE 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      color: #64748B;
+      box-sizing: border-box;
+    }
+
+    .doc-photo-unavail-icon {
+      width: 5rem;
+      height: 5rem;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 2px dashed #BFD5EC;
+      color: #94A3B8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.85rem;
+      box-shadow: 0 6px 16px rgba(15, 55, 90, 0.06);
+    }
+
+    .doc-photo-unavail-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #0F375A;
+      letter-spacing: 0.01em;
+      display: block;
+    }
+
+    .doc-photo-unavail-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #38AA4A;
+      margin-top: 0.3rem;
+      display: block;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+
+<body class="font-body bg-[#EDF3F9] text-slate-900">
+
+  <!-- ===================== PRELOADER ===================== -->
+  <div id="preloader" aria-label="Loading GJS Multi Specialty Hospital">
+    <div class="preloader-card flex flex-col items-center gap-4 text-center px-6">
+      <div class="preloader-emblem-wrap">
+        <div class="preloader-aura" aria-hidden="true"></div>
+        <div class="preloader-ring preloader-ring-1" aria-hidden="true"></div>
+        <div class="preloader-ring preloader-ring-2" aria-hidden="true"></div>
+        <span class="preloader-orbit-outer animate-emblem-rotate-cw" aria-hidden="true"></span>
+        <span class="preloader-orbit-inner animate-emblem-rotate-ccw" aria-hidden="true"></span>
+        <div class="preloader-emblem-core">
+          <img src="assets/images/hospital-logo-emblem.png" alt="GJS Hospital Logo" class="preloader-logo-img" width="38" height="38" />
+        </div>
+      </div>
+
+      <svg class="ecg-line" viewBox="0 0 260 60" aria-hidden="true">
+        <path class="ecg-glow-path"
+          d="M0,30 L40,30 L50,30 L55,10 L60,50 L65,5 L72,55 L78,30 L120,30 L130,30 L135,10 L140,50 L145,5 L152,55 L158,30 L200,30 L210,30 L215,10 L220,50 L225,5 L232,55 L238,30 L260,30" />
+        <path class="ecg-path"
+          d="M0,30 L40,30 L50,30 L55,10 L60,50 L65,5 L72,55 L78,30 L120,30 L130,30 L135,10 L140,50 L145,5 L152,55 L158,30 L200,30 L210,30 L215,10 L220,50 L225,5 L232,55 L238,30 L260,30" />
+      </svg>
+
+      <div class="preloader-hospital-name text-white font-heading text-xl sm:text-2xl font-extrabold tracking-wide">GJS Multi Specialty Hospital</div>
+      <div class="preloader-hospital-sub text-sky-300 text-xs font-semibold tracking-widest uppercase">Madhurawada, Visakhapatnam</div>
+
+      <div class="preloader-progress-track" aria-hidden="true">
+        <div class="preloader-progress-bar"></div>
+      </div>
+      <div class="preloader-status-text">Initializing Clinical Portal&hellip;</div>
+    </div>
+  </div>
+
+  <!-- ===================== TOPBAR ===================== -->
+  <div class="topbar py-1.5 text-white text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="topbar-inner flex items-center justify-between gap-2">
+        <div class="topbar-contact flex items-center gap-3 sm:gap-6">
+          <span class="inline-flex items-center gap-1.5 sm:gap-2">
+            <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-red-500 rounded-full animate-ping"></span>
+            <strong class="text-red-400 font-semibold text-[11px] sm:text-xs">24/7 Emergency:</strong>
+            <a href="tel:7981225781" class="font-bold hover:text-red-300 transition-colors text-[11px] sm:text-sm">7981225781</a>
+          </span>
+          <span class="topbar-email hidden sm:inline-flex items-center gap-2 text-slate-300">
+            <i data-lucide="mail" class="w-3.5 h-3.5 text-blue-400"></i>
+            <a href="mailto:gjshospitalvizag@gmail.com" class="hover:text-white transition-colors">gjshospitalvizag@gmail.com</a>
+          </span>
+        </div>
+        <div class="topbar-address hidden lg:flex items-center gap-4 text-slate-300 text-xs">
+          <span class="inline-flex items-center gap-1.5">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-400"></i>
+            MIG-223, Mithilapuri VUDA Colony, Madhurawada, Visakhapatnam - 530041
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav id="navbar" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md transition-all duration-300 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="index.html" class="navbar-brand flex items-center gap-2.5 sm:gap-3 group text-decoration-none min-w-0 flex-1 sm:flex-initial pr-2" aria-label="GJS Multi Specialty Hospital Home">
+          <img src="assets/images/hospital-logo-emblem.png" alt="GJS Multi Specialty Hospital Logo" width="44" height="44" class="w-9 h-9 sm:w-11 sm:h-11 object-contain flex-shrink-0 drop-shadow-sm transition-transform duration-200 group-hover:scale-105" />
+          <div class="navbar-brand-text min-w-0">
+            <div class="navbar-brand-title font-heading font-extrabold text-slate-900 text-sm sm:text-lg lg:text-xl leading-tight truncate">GJS Multi Specialty Hospital</div>
+            <div class="navbar-brand-subtitle text-[10px] sm:text-xs text-blue-700 font-medium tracking-wide truncate">Madhurawada, Visakhapatnam</div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="desktop-nav hidden lg:flex items-center gap-7">
+          <a href="index.html" class="nav-link text-sm font-medium text-slate-700">Home</a>
+          <a href="about.html" class="nav-link text-sm font-medium text-slate-700">About</a>
+          <a href="doctors.html" class="nav-link text-sm active font-semibold text-blue-700">Doctors</a>
+          <a href="facilities.html" class="nav-link text-sm font-medium text-slate-700">Facilities</a>
+          <a href="specialities.html" class="nav-link text-sm font-medium text-slate-700">Specialities</a>
+          <a href="gallery.html" class="nav-link text-sm font-medium text-slate-700">Gallery</a>
+          <a href="blog.html" class="nav-link text-sm font-medium text-slate-700">Blog</a>
+          <a href="contact.html" class="nav-link text-sm font-medium text-slate-700">Contact Us</a>
+        </div>
+
+        <!-- Right Header Action -->
+        <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+          <a href="tel:7981225781" class="nav-cta-desktop hidden lg:inline-flex btn-primary text-sm py-2 px-4 sm:py-2.5 sm:px-5">
+            <i data-lucide="phone-call" class="w-4 h-4"></i>
+            <span>Call Hospital</span>
+          </a>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button id="mobile-menu-btn" class="mobile-menu-toggle lg:hidden" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <span id="menu-open-icon" class="inline-flex items-center justify-center">
+              <i data-lucide="menu" class="w-6 h-6"></i>
+            </span>
+            <span id="menu-close-icon" class="hidden inline-flex items-center justify-center">
+              <i data-lucide="x" class="w-6 h-6"></i>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-1.5 shadow-2xl transition-all" role="dialog" aria-modal="true" aria-label="Mobile Navigation Menu">
+      <a href="index.html" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Home</a>
+      <a href="about.html" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">About Hospital</a>
+      <a href="doctors.html" class="block px-3.5 py-2.5 rounded-lg text-sm font-semibold text-blue-700 bg-blue-50">Doctors</a>
+      <a href="facilities.html" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Facilities</a>
+      <a href="specialities.html" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Specialities</a>
+      <a href="gallery.html" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Photo Gallery</a>
+      <a href="blog.html" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Health Blog</a>
+      <a href="contact.html" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Contact &amp; Directions</a>
+
+      <!-- Mobile Menu Social Links -->
+      <div class="pt-3 border-t border-slate-100 flex items-center justify-between px-1">
+        <span class="text-xs font-semibold text-slate-500">Connect With Us:</span>
+        <div class="flex items-center gap-3">
+          <a href="https://www.instagram.com/gjshospitalvskp?dlrf=MTRwbHIxZHZpY3diMg==" target="_blank" rel="noopener noreferrer" class="footer-social-btn footer-social-instagram" style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); box-shadow: 0 0 16px rgba(220, 39, 67, 0.65);" aria-label="GJS Multi Specialty Hospital on Instagram" title="Instagram">
+            <svg class="w-5 h-5 flex-shrink-0 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/share/1B22JY9zCU/" target="_blank" rel="noopener noreferrer" class="footer-social-btn footer-social-facebook" style="background: #1877F2; box-shadow: 0 0 16px rgba(24, 119, 242, 0.65);" aria-label="GJS Multi Specialty Hospital on Facebook" title="Facebook">
+            <svg class="w-5 h-5 flex-shrink-0 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+            </svg>
+          </a>
+          <a href="https://youtube.com/channel/UCpOsSpIDLx70e1oTWpr4c9Q" target="_blank" rel="noopener noreferrer" class="footer-social-btn footer-social-youtube" style="background: linear-gradient(135deg, #FF0000 0%, #CC0000 100%); box-shadow: 0 0 18px rgba(255, 0, 0, 0.65), 0 0 8px rgba(239, 68, 68, 0.45);" aria-label="Visit our YouTube channel" title="Visit our YouTube channel">
+            <svg class="w-5 h-5 flex-shrink-0 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== BREADCRUMB ===================== -->
+  <div class="breadcrumb-wrap">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ol class="breadcrumb-list">
+        <li><a href="index.html">Home</a></li>
+        <li><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></li>
+        <li class="current">Our Doctors</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ===================== HERO HEADER ===================== -->
+  <header class="doctors-hero-banner py-10 sm:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-3xl space-y-4" data-aos="fade-up">
+        <div class="hero-badge">
+          <span class="w-2 h-2 rounded-full bg-[#38AA4A] animate-pulse"></span>
+          <span>GJS Multi Speciality Hospital &bull; Specialist Doctors Directory</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0F375A] leading-tight">
+          Our Specialist Doctors
+        </h1>
+        <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+          Meet our team of senior physicians, super-specialists, and surgeons across our medical and surgical specialities at GJS Multi Specialty Hospital, Madhurawada, Visakhapatnam.
+        </p>
+
+        <!-- Search Input -->
+        <div class="pt-2 max-w-xl">
+          <div class="relative">
+            <input type="text" id="doctor-directory-search"
+              placeholder="Search by doctor name, specialization (e.g. ENT, Neurology) or qualification..."
+              class="w-full py-3.5 rounded-xl bg-white text-slate-900 text-sm shadow-md placeholder:text-slate-400 focus:outline-none" />
+            <div class="doc-search-icon-wrap">
+              <i data-lucide="search" class="w-5 h-5"></i>
+            </div>
+            <button type="button" id="doctor-search-clear" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700" aria-label="Clear search">
+              <i data-lucide="x-circle" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== STICKY SPECIALIZATION FILTER RIBBON ===================== -->
+  <div class="doc-filter-bar-wrap" aria-label="Filter Doctors by Specialization">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="doc-filter-scroll" id="division-filter-pills" role="tablist">
+        <button type="button" class="doc-filter-pill active" data-spec-filter="all">
+          <span>All Doctors</span>
+        </button>
+        <button type="button" class="doc-filter-pill" data-spec-filter="general-medicine">
+          <span>General Medicine, Geriatrics &amp; Diabetes</span>
+        </button>
+        <button type="button" class="doc-filter-pill" data-spec-filter="general-surgery">
+          <span>General, Laparoscopic &amp; Onco Surgery</span>
+        </button>
+        <button type="button" class="doc-filter-pill" data-spec-filter="pulmonology">
+          <span>Pulmonology</span>
+        </button>
+        <button type="button" class="doc-filter-pill" data-spec-filter="orthopaedics">
+          <span>Orthopaedics</span>
+        </button>
+        <button type="button" class="doc-filter-pill" data-spec-filter="paediatrics">
+          <span>Paediatrics</span>
+        </button>
+        <button type="button" class="doc-filter-pill" data-spec-filter="obg">
+          <span>Obstetrics &amp; Gynaecology</span>
+        </button>
+        <button type="button" class="doc-filter-pill" data-spec-filter="emergency">
+          <span>Emergency Medicine</span>
+        </button>
+        <button type="button" class="doc-filter-pill" data-spec-filter="dermatology">
+          <span>Dermatology &amp; Cosmetology</span>
+        </button>
+        <button type="button" class="doc-filter-pill" data-spec-filter="ent">
+          <span>ENT</span>
+        </button>
+        <button type="button" class="doc-filter-pill" data-spec-filter="plastic-surgery">
+          <span>Plastic Surgery</span>
+        </button>
+        <button type="button" class="doc-filter-pill" data-spec-filter="neurology">
+          <span>Neurology</span>
+        </button>
+        <button type="button" class="doc-filter-pill" data-spec-filter="neuro-surgeon">
+          <span>Neuro Surgeon</span>
+        </button>
+        <button type="button" class="doc-filter-pill" data-spec-filter="cardiology">
+          <span>Cardiology</span>
+        </button>
+        <button type="button" class="doc-filter-pill" data-spec-filter="gastroenterology">
+          <span>Gastroenterology</span>
+        </button>
+        <button type="button" class="doc-filter-pill" data-spec-filter="nephrology">
+          <span>Nephrology</span>
+        </button>
+        <button type="button" class="doc-filter-pill" data-spec-filter="urology">
+          <span>Urology</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ONE-BY-ONE DOCTOR CARDS LIST (1 CARD PER ROW) ===================== -->
+  <main class="section-padding bg-[#EDF3F9] border-b border-[#D5E4F2]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Search Empty State -->
+      <div id="doctors-no-results" class="hidden text-center py-14 px-6 bg-white rounded-2xl border border-[#C8DDF0] shadow-sm mb-10">
+        <h3 class="text-lg font-extrabold text-[#0F375A]">No matching doctors found</h3>
+        <p class="text-sm text-slate-600 mt-1 max-w-md mx-auto">
+          Try clearing your search filter or call our hospital front desk directly at <a href="tel:7981225781" class="font-bold text-[#38AA4A] underline">7981225781</a>.
+        </p>
+        <button type="button" id="reset-doctor-filters-btn" class="mt-4 btn-primary text-xs py-2.5 px-5">
+          <span>Show All Doctors</span>
+        </button>
+      </div>
+
+      <!-- 30 Separate Executive Doctor Cards Listed One by One (1 Card Per Row) -->
+      <div class="doctors-one-by-one-list" id="doctors-cards-list">
+
+        <!-- Doctor Card 01: Dr. Abhilash Jain Bhansali (Founder & Main Doctor) -->
+        <div class="doctor-card-executive doctor-single-row-card doctor-card-founder"
+             data-filter-spec="general-medicine"
+             data-search-text="Dr. Abhilash Jain Bhansali Founder Main Doctor General Medicine, Geriatrics, Diabetes & Hormone Disease DNB., MRCP(UK)., MNAMS., FIAMS., M.Sc (Endo) Consultant Physician and Geriatrician • Specialist in Diabetes & Hormone Disease"
+             data-aos="fade-up">
+          <!-- Small Premium Crown Emblem (Top-Right) -->
+          <div class="doctor-founder-crown-corner" title="Founder & Chief Physician" aria-label="Founder & Chief Physician">
+            <svg viewBox="0 0 24 24" fill="none" class="doctor-crown-svg" aria-hidden="true">
+              <path d="M3 18h18v2H3v-2Zm0-11 4.8 4.2L12 5l4.2 6.2L21 7l-1.8 9H4.8L3 7Z" fill="url(#gjsCrownGold)" stroke="#0F375A" stroke-width="1.35" stroke-linejoin="round"/>
+              <circle cx="3" cy="6" r="1.4" fill="#F59E0B"/>
+              <circle cx="12" cy="4" r="1.6" fill="#F59E0B"/>
+              <circle cx="21" cy="6" r="1.4" fill="#F59E0B"/>
+              <defs>
+                <linearGradient id="gjsCrownGold" x1="3" y1="5" x2="21" y2="18" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FDE68A"/>
+                  <stop offset="50%" stop-color="#F59E0B"/>
+                  <stop offset="100%" stop-color="#D97706"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="doctor-founder-pill">
+                  <svg viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5 text-[#FBBF24]" aria-hidden="true">
+                    <path d="M3 18h18v2H3v-2Zm0-11 4.8 4.2L12 5l4.2 6.2L21 7l-1.8 9H4.8L3 7Z"/>
+                  </svg>
+                  <span>Founder &amp; Chief Physician</span>
+                </span>
+                <div class="section-tag">General Medicine, Geriatrics, Diabetes &amp; Hormone Disease</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. Abhilash Jain Bhansali</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Consultant Physician and Geriatrician • Specialist in Diabetes & Hormone Disease
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">General Medicine, Geriatrics, Diabetes & Hormone Disease</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">DNB., MRCP(UK)., MNAMS., FIAMS., M.Sc (Endo)</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. Abhilash Jain Bhansali provides medical leadership at GJS Multi Specialty Hospital, guiding the clinical team in delivering compassionate and ethical healthcare in General Medicine, Geriatrics, Diabetes, and Hormone Disorders to patients across Visakhapatnam.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. Abhilash Jain Bhansali"
+                   data-select-dept="General Medicine"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <img src="assets/images/hospital/doctor-profile.jpg" alt="Dr. Abhilash Jain Bhansali - General Medicine, Geriatrics, Diabetes & Hormone Disease at GJS Multi Specialty Hospital" style="object-position: center top;" class="w-full h-full object-cover" />
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. Abhilash Jain Bhansali</div>
+                  <div class="doctor-caption-role">DNB., MRCP(UK)., MNAMS., FIAMS., M.Sc (Endo)</div>
+                  <div class="doctor-caption-spec">General Medicine, Geriatrics, Diabetes & Hormone Disease</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 02: Dr. P. Chirista Jashmita Rani -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="general-medicine"
+             data-search-text="Dr. P. Chirista Jashmita Rani General Medicine, Geriatrics, Diabetes & Hormone Disease MD (Gen. Med.) Consultant General Physician • MD (Gen. Med.)"
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">General Medicine, Geriatrics, Diabetes & Hormone Disease</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. P. Chirista Jashmita Rani</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Consultant General Physician • MD (Gen. Med.)
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">General Medicine, Geriatrics, Diabetes & Hormone Disease</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MD (Gen. Med.)</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. P. Chirista Jashmita Rani specializes in General Medicine and Geriatrics at GJS Multi Specialty Hospital, offering comprehensive diagnosis, acute and chronic adult illness management, metabolic care, and preventive medical consultations.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. P. Chirista Jashmita Rani"
+                   data-select-dept="General Medicine"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">General Medicine, Geriatrics, Diabetes & Hormone Disease</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. P. Chirista Jashmita Rani</div>
+                  <div class="doctor-caption-role">MD (Gen. Med.)</div>
+                  <div class="doctor-caption-spec">General Medicine, Geriatrics, Diabetes & Hormone Disease</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 03: Dr. J. Kishore -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="general-surgery"
+             data-search-text="Dr. J. Kishore General, Laparoscopic & Onco Surgery MS. Consultant General, Laparoscopic & Onco Surgeon • MS."
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">General, Laparoscopic & Onco Surgery</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. J. Kishore</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Consultant General, Laparoscopic & Onco Surgeon • MS.
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">General, Laparoscopic & Onco Surgery</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MS.</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. J. Kishore is a Consultant Surgeon in General, Laparoscopic & Onco Surgery at GJS Multi Specialty Hospital, performing minimally invasive keyhole procedures, abdominal surgeries, onco-surgical evaluations, and emergency surgical interventions.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. J. Kishore"
+                   data-select-dept="Laparoscopic Surgery"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">General, Laparoscopic & Onco Surgery</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. J. Kishore</div>
+                  <div class="doctor-caption-role">MS.</div>
+                  <div class="doctor-caption-spec">General, Laparoscopic & Onco Surgery</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 04: Dr. U. Grace Lalitha Priya -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="general-surgery"
+             data-search-text="Dr. U. Grace Lalitha Priya General, Laparoscopic & Onco Surgery MS., FMAS., FIAGES. Consultant General & Laparoscopic Surgeon • MS., FMAS., FIAGES."
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">General, Laparoscopic & Onco Surgery</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. U. Grace Lalitha Priya</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Consultant General & Laparoscopic Surgeon • MS., FMAS., FIAGES.
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">General, Laparoscopic & Onco Surgery</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MS., FMAS., FIAGES.</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. U. Grace Lalitha Priya is a Fellowship-trained Minimal Access and Gastrointestinal Endo-Surgeon in General, Laparoscopic & Onco Surgery at GJS Multi Specialty Hospital, dedicated to precision keyhole surgeries and faster post-operative recovery.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. U. Grace Lalitha Priya"
+                   data-select-dept="Laparoscopic Surgery"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">General, Laparoscopic & Onco Surgery</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. U. Grace Lalitha Priya</div>
+                  <div class="doctor-caption-role">MS., FMAS., FIAGES.</div>
+                  <div class="doctor-caption-spec">General, Laparoscopic & Onco Surgery</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 05: Dr. Navya Teja Malla -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="general-surgery"
+             data-search-text="Dr. Navya Teja Malla General, Laparoscopic & Onco Surgery MS., FMAS., FALS. Consultant General & Advanced Laparoscopic Surgeon • MS., FMAS., FALS."
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">General, Laparoscopic & Onco Surgery</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. Navya Teja Malla</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Consultant General & Advanced Laparoscopic Surgeon • MS., FMAS., FALS.
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">General, Laparoscopic & Onco Surgery</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MS., FMAS., FALS.</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. Navya Teja Malla specializes in General, Laparoscopic & Onco Surgery with fellowships in Minimal Access and Advanced Laparoscopic Surgery (FMAS, FALS), delivering modern surgical care at GJS Multi Specialty Hospital.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. Navya Teja Malla"
+                   data-select-dept="Laparoscopic Surgery"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">General, Laparoscopic & Onco Surgery</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. Navya Teja Malla</div>
+                  <div class="doctor-caption-role">MS., FMAS., FALS.</div>
+                  <div class="doctor-caption-spec">General, Laparoscopic & Onco Surgery</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 06: Dr. M. Prasana Kumar -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="general-surgery"
+             data-search-text="Dr. M. Prasana Kumar General, Laparoscopic & Onco Surgery MS Consultant General & Laparoscopic Surgeon • MS"
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">General, Laparoscopic & Onco Surgery</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. M. Prasana Kumar</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Consultant General & Laparoscopic Surgeon • MS
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">General, Laparoscopic & Onco Surgery</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MS</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. M. Prasana Kumar provides comprehensive surgical care in General, Laparoscopic & Onco Surgery at GJS Multi Specialty Hospital, covering routine and emergency general surgeries, hernia repair, gallbladder, and appendectomy procedures.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. M. Prasana Kumar"
+                   data-select-dept="Laparoscopic Surgery"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">General, Laparoscopic & Onco Surgery</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. M. Prasana Kumar</div>
+                  <div class="doctor-caption-role">MS</div>
+                  <div class="doctor-caption-spec">General, Laparoscopic & Onco Surgery</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 07: Dr. P. Charisma -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="pulmonology"
+             data-search-text="Dr. P. Charisma Pulmonology MD (Pulmonology) Consultant Pulmonologist & Respiratory Specialist • MD (Pulmonology)"
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">Pulmonology</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. P. Charisma</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Consultant Pulmonologist & Respiratory Specialist • MD (Pulmonology)
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">Pulmonology</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MD (Pulmonology)</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. P. Charisma leads respiratory and pulmonary consultations at GJS Multi Specialty Hospital, providing specialized treatment for bronchial asthma, COPD, chronic cough, respiratory tract infections, and pulmonary health.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. P. Charisma"
+                   data-select-dept="Pulmonology"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">Pulmonology</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. P. Charisma</div>
+                  <div class="doctor-caption-role">MD (Pulmonology)</div>
+                  <div class="doctor-caption-spec">Specialist in Pulmonology</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 08: Dr. Shaik Mastan Ahmed -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="pulmonology"
+             data-search-text="Dr. Shaik Mastan Ahmed Pulmonology MD., DNB., MRCP (London) Senior Consultant Pulmonologist • MD., DNB., MRCP (London)"
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">Pulmonology</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. Shaik Mastan Ahmed</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Senior Consultant Pulmonologist • MD., DNB., MRCP (London)
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">Pulmonology</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MD., DNB., MRCP (London)</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. Shaik Mastan Ahmed is a Senior Consultant Pulmonologist (MD, DNB, MRCP London) at GJS Multi Specialty Hospital, offering advanced clinical care for complex lung disorders, severe asthma, COPD, sleep breathing disorders, and respiratory critical care.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. Shaik Mastan Ahmed"
+                   data-select-dept="Pulmonology"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">Pulmonology</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. Shaik Mastan Ahmed</div>
+                  <div class="doctor-caption-role">MD., DNB., MRCP (London)</div>
+                  <div class="doctor-caption-spec">Specialist in Pulmonology</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 09: Dr. V. V. Raja Sekhar -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="orthopaedics"
+             data-search-text="Dr. V. V. Raja Sekhar Orthopaedics MS (Ortho)., FIAS. Consultant Orthopaedic & Arthroscopy Surgeon • MS (Ortho)., FIAS."
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">Orthopaedics</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. V. V. Raja Sekhar</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Consultant Orthopaedic & Arthroscopy Surgeon • MS (Ortho)., FIAS.
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">Orthopaedics</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MS (Ortho)., FIAS.</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. V. V. Raja Sekhar is a Consultant Orthopaedic and Arthroscopy Surgeon (MS Ortho, FIAS) at GJS Multi Specialty Hospital, specializing in bone fractures, arthroscopic joint preservation, sports injuries, and musculoskeletal trauma care.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. V. V. Raja Sekhar"
+                   data-select-dept="Orthopaedics"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">Orthopaedics</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. V. V. Raja Sekhar</div>
+                  <div class="doctor-caption-role">MS (Ortho)., FIAS.</div>
+                  <div class="doctor-caption-spec">Specialist in Orthopaedics</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 10: Prof. Dr. Siva G. Prasad -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="orthopaedics"
+             data-search-text="Prof. Dr. Siva G. Prasad Orthopaedics MS (Ortho)., FCJS., FRJS Professor & Senior Consultant Orthopaedic Surgeon • MS (Ortho)., FCJS., FRJS"
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">Orthopaedics</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Prof. Dr. Siva G. Prasad</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Professor & Senior Consultant Orthopaedic Surgeon • MS (Ortho)., FCJS., FRJS
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">Orthopaedics</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MS (Ortho)., FCJS., FRJS</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Prof. Dr. Siva G. Prasad brings senior academic and surgical expertise in Orthopaedics (MS Ortho, FCJS, FRJS) at GJS Multi Specialty Hospital, specializing in complex and revision joint replacement surgeries, fracture reconstruction, and spine care.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Prof. Dr. Siva G. Prasad"
+                   data-select-dept="Orthopaedics"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">Orthopaedics</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Prof. Dr. Siva G. Prasad</div>
+                  <div class="doctor-caption-role">MS (Ortho)., FCJS., FRJS</div>
+                  <div class="doctor-caption-spec">Specialist in Orthopaedics</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 11: Dr. V. Pundarikaksha -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="paediatrics"
+             data-search-text="Dr. V. Pundarikaksha Paediatrics MD (Peds) Consultant Paediatrician & Child Specialist • MD (Peds)"
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">Paediatrics</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. V. Pundarikaksha</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Consultant Paediatrician & Child Specialist • MD (Peds)
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">Paediatrics</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MD (Peds)</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. V. Pundarikaksha provides compassionate pediatric care at GJS Multi Specialty Hospital for newborns, infants, and children, focusing on childhood immunization, growth monitoring, nutrition, and pediatric infectious illnesses.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. V. Pundarikaksha"
+                   data-select-dept="Paediatrics"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">Paediatrics</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. V. Pundarikaksha</div>
+                  <div class="doctor-caption-role">MD (Peds)</div>
+                  <div class="doctor-caption-spec">Specialist in Paediatrics</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 12: Dr. J. Sarat Chandra -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="paediatrics"
+             data-search-text="Dr. J. Sarat Chandra Paediatrics MD Consultant Paediatrician • MD"
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">Paediatrics</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. J. Sarat Chandra</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Consultant Paediatrician • MD
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">Paediatrics</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MD</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. J. Sarat Chandra is a Consultant Paediatrician at GJS Multi Specialty Hospital, dedicated to infant, child, and adolescent health, developmental assessments, seasonal illness management, and preventive vaccination programs.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. J. Sarat Chandra"
+                   data-select-dept="Paediatrics"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">Paediatrics</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. J. Sarat Chandra</div>
+                  <div class="doctor-caption-role">MD</div>
+                  <div class="doctor-caption-spec">Specialist in Paediatrics</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 13: Dr. U. Sneha Jyothsna -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="paediatrics"
+             data-search-text="Dr. U. Sneha Jyothsna Paediatrics MD Consultant Paediatrician • MD"
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">Paediatrics</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. U. Sneha Jyothsna</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Consultant Paediatrician • MD
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">Paediatrics</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MD</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. U. Sneha Jyothsna offers dedicated neonatal and pediatric medical care at GJS Multi Specialty Hospital, supporting parents with newborn wellness checks, childhood infection treatment, nutritional guidance, and complete immunization.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. U. Sneha Jyothsna"
+                   data-select-dept="Paediatrics"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">Paediatrics</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. U. Sneha Jyothsna</div>
+                  <div class="doctor-caption-role">MD</div>
+                  <div class="doctor-caption-spec">Specialist in Paediatrics</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 14: Dr. G. Suvarnanjali -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="obg"
+             data-search-text="Dr. G. Suvarnanjali Obstetrics & Gynaecology MS (OBG). Consultant Obstetrician & Gynaecologist • MS (OBG)."
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">Obstetrics & Gynaecology</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. G. Suvarnanjali</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Consultant Obstetrician & Gynaecologist • MS (OBG).
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">Obstetrics & Gynaecology</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MS (OBG).</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. G. Suvarnanjali provides comprehensive Obstetrics & Gynaecology care at GJS Multi Specialty Hospital, supporting women through antenatal pregnancy monitoring, safe maternity and delivery care, and routine gynaecological health.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. G. Suvarnanjali"
+                   data-select-dept="Gynaecology & Obstetrics"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">Obstetrics & Gynaecology</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. G. Suvarnanjali</div>
+                  <div class="doctor-caption-role">MS (OBG).</div>
+                  <div class="doctor-caption-spec">Obstetrics & Gynaecology</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 15: Dr. Ch. Deepthi -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="obg"
+             data-search-text="Dr. Ch. Deepthi Obstetrics & Gynaecology DGO., DNB., FRM. Consultant Obstetrician, Gynaecologist & Fertility Specialist • DGO., DNB., FRM."
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">Obstetrics & Gynaecology</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. Ch. Deepthi</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Consultant Obstetrician, Gynaecologist & Fertility Specialist • DGO., DNB., FRM.
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">Obstetrics & Gynaecology</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">DGO., DNB., FRM.</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. Ch. Deepthi is a Consultant Obstetrician, Gynaecologist, and Reproductive Medicine Specialist (DGO, DNB, FRM) at GJS Multi Specialty Hospital, offering specialized fertility counseling, antenatal care, PCOS treatment, and women's wellness.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. Ch. Deepthi"
+                   data-select-dept="Gynaecology & Obstetrics"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">Obstetrics & Gynaecology</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. Ch. Deepthi</div>
+                  <div class="doctor-caption-role">DGO., DNB., FRM.</div>
+                  <div class="doctor-caption-spec">Obstetrics & Gynaecology</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 16: Dr. B. N. V. Mounisha -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="obg"
+             data-search-text="Dr. B. N. V. Mounisha Obstetrics & Gynaecology MS (OBG). Consultant Obstetrician & Gynaecologist • MS (OBG)."
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">Obstetrics & Gynaecology</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. B. N. V. Mounisha</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Consultant Obstetrician & Gynaecologist • MS (OBG).
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">Obstetrics & Gynaecology</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MS (OBG).</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. B. N. V. Mounisha specializes in Obstetrics & Gynaecology at GJS Multi Specialty Hospital, delivering patient-centered maternity care, menstrual and hormonal disorder management, gynaecological procedures, and postnatal support.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. B. N. V. Mounisha"
+                   data-select-dept="Gynaecology & Obstetrics"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">Obstetrics & Gynaecology</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. B. N. V. Mounisha</div>
+                  <div class="doctor-caption-role">MS (OBG).</div>
+                  <div class="doctor-caption-spec">Obstetrics & Gynaecology</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 17: Dr. Ramadasu -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="emergency"
+             data-search-text="Dr. Ramadasu Emergency Medicine MBBS., MEM Consultant Emergency Medicine Physician • MBBS., MEM"
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">Emergency Medicine</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. Ramadasu</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Consultant Emergency Medicine Physician • MBBS., MEM
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">Emergency Medicine</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MBBS., MEM</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. Ramadasu leads 24/7 Emergency Medicine and critical triage at GJS Multi Specialty Hospital, providing rapid resuscitation, acute trauma stabilization, cardiac and stroke emergency response, and intensive care coordination.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. Ramadasu"
+                   data-select-dept="Emergency Medicine"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">Emergency Medicine</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. Ramadasu</div>
+                  <div class="doctor-caption-role">MBBS., MEM</div>
+                  <div class="doctor-caption-spec">Specialist in Emergency Medicine</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 18: Dr. R. Siri Sandhya -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="dermatology"
+             data-search-text="Dr. R. Siri Sandhya Dermatology & Cosmetology MD Consultant Dermatologist & Cosmetologist • MD"
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">Dermatology & Cosmetology</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. R. Siri Sandhya</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Consultant Dermatologist & Cosmetologist • MD
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">Dermatology & Cosmetology</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MD</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. R. Siri Sandhya provides specialized Dermatology & Cosmetology consultations at GJS Multi Specialty Hospital, treating clinical skin disorders, allergies, eczema, acne, pigmentation, hair and nail conditions, and aesthetic skin care.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. R. Siri Sandhya"
+                   data-select-dept="Dermatology & Cosmetology"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">Dermatology & Cosmetology</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. R. Siri Sandhya</div>
+                  <div class="doctor-caption-role">MD</div>
+                  <div class="doctor-caption-spec">Dermatology & Cosmetology</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 19: Dr. P. Srinivas Narsinga Rao -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="ent"
+             data-search-text="Dr. P. Srinivas Narsinga Rao ENT MS Consultant ENT, Head & Neck Surgeon • MS"
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">ENT</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. P. Srinivas Narsinga Rao</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Consultant ENT, Head & Neck Surgeon • MS
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">ENT</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MS</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. P. Srinivas Narsinga Rao is a Consultant ENT Surgeon at GJS Multi Specialty Hospital, offering comprehensive medical and surgical care for ear infections, sinusitis, tonsillitis, hearing disorders, nasal allergies, and throat conditions.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. P. Srinivas Narsinga Rao"
+                   data-select-dept="ENT"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">ENT</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. P. Srinivas Narsinga Rao</div>
+                  <div class="doctor-caption-role">MS</div>
+                  <div class="doctor-caption-spec">Specialist in ENT</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 20: Dr. I. Hemanth -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="ent"
+             data-search-text="Dr. I. Hemanth ENT MS Consultant ENT Surgeon • MS"
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">ENT</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. I. Hemanth</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Consultant ENT Surgeon • MS
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">ENT</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MS</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. I. Hemanth specializes in ENT (Ear, Nose & Throat) care at GJS Multi Specialty Hospital, performing endoscopic nasal and sinus evaluations, ear micro-procedures, vertigo assessments, and voice and throat disorder treatments.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. I. Hemanth"
+                   data-select-dept="ENT"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">ENT</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. I. Hemanth</div>
+                  <div class="doctor-caption-role">MS</div>
+                  <div class="doctor-caption-spec">Specialist in ENT</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 21: Dr. Hyma Sree G. -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="plastic-surgery"
+             data-search-text="Dr. Hyma Sree G. Plastic Surgery MS., MCh Super-Speciality Consultant Plastic & Reconstructive Surgeon • MS., MCh"
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">Plastic Surgery</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. Hyma Sree G.</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Super-Speciality Consultant Plastic & Reconstructive Surgeon • MS., MCh
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">Plastic Surgery</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MS., MCh</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. Hyma Sree G. is a Super-Speciality Consultant Plastic Surgeon (MS, MCh) at GJS Multi Specialty Hospital, specializing in reconstructive surgery, post-trauma and burn reconstruction, microvascular care, scar revision, and aesthetic procedures.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. Hyma Sree G."
+                   data-select-dept="Plastic Surgery"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">Plastic Surgery</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. Hyma Sree G.</div>
+                  <div class="doctor-caption-role">MS., MCh</div>
+                  <div class="doctor-caption-spec">Specialist in Plastic Surgery</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 22: Dr. B. Chaitanya -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="plastic-surgery"
+             data-search-text="Dr. B. Chaitanya Plastic Surgery MS., MCh Super-Speciality Consultant Plastic & Microvascular Surgeon • MS., MCh"
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">Plastic Surgery</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. B. Chaitanya</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Super-Speciality Consultant Plastic & Microvascular Surgeon • MS., MCh
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">Plastic Surgery</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MS., MCh</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. B. Chaitanya provides super-speciality Plastic & Reconstructive Surgery (MS, MCh) at GJS Multi Specialty Hospital, focusing on hand and facial trauma reconstruction, diabetic foot wound salvage, microvascular tissue transfer, and cosmetic surgery.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. B. Chaitanya"
+                   data-select-dept="Plastic Surgery"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">Plastic Surgery</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. B. Chaitanya</div>
+                  <div class="doctor-caption-role">MS., MCh</div>
+                  <div class="doctor-caption-spec">Specialist in Plastic Surgery</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 23: Dr. J. Avinash -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="neurology"
+             data-search-text="Dr. J. Avinash Neurology MD., DM. Super-Speciality Consultant Neurologist • MD., DM."
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">Neurology</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. J. Avinash</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Super-Speciality Consultant Neurologist • MD., DM.
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">Neurology</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MD., DM.</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. J. Avinash is a Super-Speciality Consultant Neurologist (MD, DM) at GJS Multi Specialty Hospital, providing expert diagnosis and medical management for stroke, epilepsy, chronic migraine, peripheral neuropathy, and movement disorders.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. J. Avinash"
+                   data-select-dept="Neurology"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">Neurology</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. J. Avinash</div>
+                  <div class="doctor-caption-role">MD., DM.</div>
+                  <div class="doctor-caption-spec">Specialist in Neurology</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 24: Dr. Aravind -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="neuro-surgeon"
+             data-search-text="Dr. Aravind Neuro Surgeon MS., MCh Super-Speciality Consultant Neurosurgeon (Brain & Spine) • MS., MCh"
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">Neuro Surgeon</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. Aravind</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Super-Speciality Consultant Neurosurgeon (Brain & Spine) • MS., MCh
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">Neuro Surgeon</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MS., MCh</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. Aravind is a Super-Speciality Consultant Neurosurgeon (MS, MCh) at GJS Multi Specialty Hospital, offering surgical care for head trauma, intracranial hemorrhage, brain tumors, spinal disc prolapse, and neuro-spinal conditions.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. Aravind"
+                   data-select-dept="Neuro Surgeon"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">Neuro Surgeon</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. Aravind</div>
+                  <div class="doctor-caption-role">MS., MCh</div>
+                  <div class="doctor-caption-spec">Neuro Surgeon (Brain & Spine)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 25: Dr. V. Ravindra Dev -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="cardiology"
+             data-search-text="Dr. V. Ravindra Dev Cardiology MD., DM. Super-Speciality Consultant Cardiologist • MD., DM."
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">Cardiology</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. V. Ravindra Dev</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Super-Speciality Consultant Cardiologist • MD., DM.
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">Cardiology</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MD., DM.</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. V. Ravindra Dev is a Super-Speciality Consultant Cardiologist (MD, DM) at GJS Multi Specialty Hospital, specializing in ischemic heart disease, hypertension stabilization, heart failure, arrhythmia care, ECG diagnostics, and preventive cardiology.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. V. Ravindra Dev"
+                   data-select-dept="Cardiology"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">Cardiology</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. V. Ravindra Dev</div>
+                  <div class="doctor-caption-role">MD., DM.</div>
+                  <div class="doctor-caption-spec">Specialist in Cardiology</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 26: Dr. Anirudh -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="gastroenterology"
+             data-search-text="Dr. Anirudh Gastroenterology MD., DM. Super-Speciality Consultant Medical Gastroenterologist • MD., DM."
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">Gastroenterology</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. Anirudh</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Super-Speciality Consultant Medical Gastroenterologist • MD., DM.
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">Gastroenterology</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MD., DM.</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. Anirudh is a Super-Speciality Consultant Gastroenterologist (MD, DM) at GJS Multi Specialty Hospital, providing comprehensive care for digestive tract disorders, acid-peptic disease, liver and biliary conditions, pancreatitis, and endoscopic evaluations.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. Anirudh"
+                   data-select-dept="Gastroenterology"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">Gastroenterology</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. Anirudh</div>
+                  <div class="doctor-caption-role">MD., DM.</div>
+                  <div class="doctor-caption-spec">Specialist in Gastroenterology</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 27: Dr. D. Kiran Kumar -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="nephrology"
+             data-search-text="Dr. D. Kiran Kumar Nephrology DNB., DM Super-Speciality Consultant Nephrologist • DNB., DM"
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">Nephrology</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. D. Kiran Kumar</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Super-Speciality Consultant Nephrologist • DNB., DM
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">Nephrology</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">DNB., DM</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. D. Kiran Kumar is a Super-Speciality Consultant Nephrologist (DNB, DM) at GJS Multi Specialty Hospital, specializing in chronic kidney disease (CKD), diabetic and hypertensive nephropathy, acute kidney injury, and electrolyte disorders.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. D. Kiran Kumar"
+                   data-select-dept="Nephrology"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">Nephrology</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. D. Kiran Kumar</div>
+                  <div class="doctor-caption-role">DNB., DM</div>
+                  <div class="doctor-caption-spec">Specialist in Nephrology</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 28: Dr. D. Jaswanth -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="nephrology"
+             data-search-text="Dr. D. Jaswanth Nephrology MD., DM Super-Speciality Consultant Nephrologist • MD., DM"
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">Nephrology</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. D. Jaswanth</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Super-Speciality Consultant Nephrologist • MD., DM
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">Nephrology</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MD., DM</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. D. Jaswanth provides super-speciality Nephrology care (MD, DM) at GJS Multi Specialty Hospital, focusing on renal function preservation, glomerular diseases, proteinuria evaluation, critical care nephrology, and preventive kidney health.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. D. Jaswanth"
+                   data-select-dept="Nephrology"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">Nephrology</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. D. Jaswanth</div>
+                  <div class="doctor-caption-role">MD., DM</div>
+                  <div class="doctor-caption-spec">Specialist in Nephrology</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 29: Dr. Sumanth -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="urology"
+             data-search-text="Dr. Sumanth Urology MS., MCh Super-Speciality Consultant Urologist • MS., MCh"
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">Urology</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. Sumanth</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Super-Speciality Consultant Urologist • MS., MCh
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">Urology</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MS., MCh</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. Sumanth is a Super-Speciality Consultant Urologist (MS, MCh) at GJS Multi Specialty Hospital, offering endo-urology, minimally invasive kidney and ureteric stone management, prostate care, and urinary tract treatments.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. Sumanth"
+                   data-select-dept="Urology"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">Urology</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. Sumanth</div>
+                  <div class="doctor-caption-role">MS., MCh</div>
+                  <div class="doctor-caption-spec">Specialist in Urology</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Card 30: Dr. Anurag Jose -->
+        <div class="doctor-card-executive doctor-single-row-card"
+             data-filter-spec="urology"
+             data-search-text="Dr. Anurag Jose Urology MS., MCh Super-Speciality Consultant Urologist • MS., MCh"
+             data-aos="fade-up">
+          <div class="doctor-card-grid">
+            <div class="doctor-col-text space-y-5" data-aos="fade-right" data-aos-duration="850">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="section-tag">Urology</div>
+              </div>
+              <div>
+                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">Dr. Anurag Jose</h3>
+                <p class="text-blue-700 font-bold text-sm sm:text-base mt-1.5">
+                  Super-Speciality Consultant Urologist • MS., MCh
+                </p>
+              </div>
+
+              <!-- Divided Detail Boxes: Specialization & Qualifications -->
+              <div class="doc-divided-meta-grid">
+                <div class="doc-meta-box doc-meta-spec">
+                  <span class="doc-meta-label">
+                    <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#38AA4A]"></i>
+                    <span>Specialization</span>
+                  </span>
+                  <span class="doc-meta-value">Urology</span>
+                </div>
+                <div class="doc-meta-box doc-meta-qual">
+                  <span class="doc-meta-label">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0F375A]"></i>
+                    <span>Qualifications</span>
+                  </span>
+                  <span class="doc-meta-value">MS., MCh</span>
+                </div>
+              </div>
+
+              <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                Dr. Anurag Jose is a Super-Speciality Consultant Urologist (MS, MCh) at GJS Multi Specialty Hospital, specializing in laser stone surgery, reconstructive urology, prostate and bladder disorders, and minimally invasive urological care.
+              </p>
+
+              <div class="bg-white p-5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm shadow-sm">
+                <div>
+                  <span class="text-xs text-slate-500 block mb-0.5">Consultation Location</span>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">GJS Multi Specialty Hospital, Madhurawada</span>
+                </div>
+                <a href="#doctor-enquiry"
+                   data-select-doctor="Dr. Anurag Jose"
+                   data-select-dept="Urology"
+                   class="book-doc-btn btn-primary text-sm py-3 px-6 w-full sm:w-auto">
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  <span>Know More</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="doctor-col-visual" data-aos="fade-left" data-aos-duration="850">
+              <div class="doctor-visual-wrap doctor-slide-right">
+                <div class="doctor-glow-backdrop" aria-hidden="true"></div>
+                <div class="doctor-glow-halo" aria-hidden="true"></div>
+                <div class="doctor-portrait-frame">
+                  <div class="doc-photo-unavailable" aria-label="Doctor Photo Unavailable">
+         <div class="doc-photo-unavail-icon">
+           <i data-lucide="user-round" class="w-12 h-12"></i>
+         </div>
+         <span class="doc-photo-unavail-title">Doctor Photo Unavailable</span>
+         <span class="doc-photo-unavail-sub">Urology</span>
+       </div>
+                </div>
+                <div class="doctor-caption-box">
+                  <div class="doctor-caption-name">Dr. Anurag Jose</div>
+                  <div class="doctor-caption-role">MS., MCh</div>
+                  <div class="doctor-caption-spec">Specialist in Urology</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== INTEGRATED CONSULTATION ENQUIRY SECTION ===================== -->
+      <section class="mt-16 pt-12 border-t border-[#C8DDF0] scroll-mt-28" id="doctor-enquiry">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5 space-y-5" data-aos="fade-right">
+            <div class="section-tag">Book Specialist Consultation</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F375A] tracking-tight">
+              Schedule an Appointment with Our Doctors
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Click "Know More" on any doctor card above or fill out the consultation request form below. Our reception desk will confirm doctor availability and consultation timings promptly.
+            </p>
+
+            <div class="bg-white p-5 rounded-2xl border border-[#C8DDF0] shadow-sm space-y-4">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="phone-call" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block">24/7 Hospital &amp; Appointment Desk</span>
+                  <a href="tel:7981225781" class="text-lg font-extrabold text-[#0F375A] hover:text-[#38AA4A]">7981225781</a>
+                  <span class="text-xs text-[#38AA4A] font-semibold block">OPD Timings: Mon – Sat (9:00 AM – 8:00 PM) | Emergency: 24/7</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 pt-3 border-t border-slate-100">
+                <div class="w-10 h-10 rounded-xl bg-[#EAF4EE] text-[#38AA4A] flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block">Hospital Address</span>
+                  <p class="text-xs sm:text-sm font-medium text-slate-800">
+                    MIG-223, Opp. ICICI Bank, Mithilapuri VUDA Colony, Madhurawada, Visakhapatnam, Andhra Pradesh 530041
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7" data-aos="fade-left" data-aos-delay="100">
+            <div class="pf-unified-card">
+              <div class="pf-modal-header">
+                <div class="pf-modal-top-row">
+                  <span class="wa-hospital-badge">
+                    <span class="wa-hospital-badge-dot" aria-hidden="true"></span>
+                    <span>GJS Multi Speciality Hospital</span>
+                  </span>
+                </div>
+                <h3 class="pf-modal-title">Doctor Consultation &amp; Appointment Enquiry</h3>
+                <p class="pf-modal-subtitle">
+                  Submit your preferred specialist doctor and department below. Our medical coordinator will contact you shortly.
+                </p>
+              </div>
+
+              <div class="pf-modal-body">
+                <form action="https://api.web3forms.com/submit" method="POST" class="hospital-enquiry-form pf-form">
+                  <input type="hidden" name="access_key" value="70157a45-9806-4732-9a28-5309b85f6f0a" />
+                  <input type="hidden" name="from_name" value="GJS Multi Speciality Hospital - Doctors Page" />
+                  <input type="hidden" name="subject" value="New Doctor Consultation Enquiry – GJS Hospital" />
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="pf-field">
+                      <div class="pf-label-row">
+                        <label for="doc-patient-name" class="pf-label">Patient Full Name <span class="pf-required-star">*</span></label>
+                      </div>
+                      <input type="text" id="doc-patient-name" name="patient_name" required placeholder="e.g. Ramesh Kumar" class="pf-input" />
+                      <span class="error-message"></span>
+                    </div>
+                    <div class="pf-field">
+                      <div class="pf-label-row">
+                        <label for="doc-phone" class="pf-label">Phone Number (10 Digits) <span class="pf-required-star">*</span></label>
+                      </div>
+                      <input type="tel" id="doc-phone" name="phone_number" required placeholder="e.g. 9876543210" class="pf-input" />
+                      <span class="error-message"></span>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="pf-field">
+                      <div class="pf-label-row">
+                        <label for="doc-dept" class="pf-label">Specialization <span class="pf-required-star">*</span></label>
+                      </div>
+                      <select id="doc-dept" name="department" class="pf-input">
+                        <option value="General Medicine">General Medicine, Geriatrics, Diabetes &amp; Hormone Disease</option>
+                        <option value="Laparoscopic Surgery">General, Laparoscopic &amp; Onco Surgery</option>
+                        <option value="Pulmonology">Pulmonology</option>
+                        <option value="Orthopaedics">Orthopaedics</option>
+                        <option value="Paediatrics">Paediatrics</option>
+                        <option value="Gynaecology & Obstetrics">Obstetrics &amp; Gynaecology</option>
+                        <option value="Emergency Medicine">Emergency Medicine</option>
+                        <option value="Dermatology & Cosmetology">Dermatology &amp; Cosmetology</option>
+                        <option value="ENT">ENT (Ear, Nose &amp; Throat)</option>
+                        <option value="Plastic Surgery">Plastic Surgery</option>
+                        <option value="Neurology">Neurology</option>
+                        <option value="Neuro Surgeon">Neuro Surgeon (Neurosurgery)</option>
+                        <option value="Cardiology">Cardiology</option>
+                        <option value="Gastroenterology">Gastroenterology</option>
+                        <option value="Nephrology">Nephrology</option>
+                        <option value="Urology">Urology</option>
+                      </select>
+                    </div>
+                    <div class="pf-field">
+                      <div class="pf-label-row">
+                        <label for="doc-date" class="pf-label">Preferred Consultation Date</label>
+                      </div>
+                      <input type="date" id="doc-date" name="appointment_date" class="pf-input" />
+                    </div>
+                  </div>
+
+                  <div class="pf-field">
+                    <div class="pf-label-row">
+                      <label for="doc-message" class="pf-label">Preferred Doctor &amp; Symptoms / Query</label>
+                    </div>
+                    <textarea id="doc-message" name="clinical_message" rows="3" placeholder="Mention preferred doctor name and any specific health symptoms..." class="pf-textarea"></textarea>
+                  </div>
+
+                  <div class="pf-btn-stack pt-1">
+                    <button type="submit" class="pf-btn pf-btn-email w-full justify-center">
+                      <i data-lucide="send" class="w-4 h-4"></i>
+                      <span>Submit Patient Enquiry</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="pt-16 pb-12 text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800">
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/10 p-1 flex items-center justify-center flex-shrink-0 shadow-sm"><img src="assets/images/hospital-logo-emblem.png" alt="GJS Multi Specialty Hospital Logo" width="36" height="36" class="w-8 h-8 object-contain" /></div>
+            <div>
+              <div class="font-heading font-extrabold text-white text-lg">GJS Multi Specialty Hospital</div>
+              <div class="text-xs text-blue-400">Madhurawada, Visakhapatnam</div>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm">
+            50-bed inpatient care, 24/7 emergency &amp; ICU, advanced operation theatre with laparoscopy, and comprehensive medical specialities in Madhurawada.
+          </p>
+          <div class="pt-2">
+            <span class="text-xs text-slate-300 font-semibold block mb-1">Doctor:</span>
+            <span class="text-sm font-bold text-white">Dr. Abhilash Jain Bhansali</span>
+          </div>
+          <div class="pt-3">
+            <div class="flex items-center gap-3">
+              <a href="https://www.instagram.com/gjshospitalvskp?dlrf=MTRwbHIxZHZpY3diMg==" target="_blank" rel="noopener noreferrer" class="footer-social-btn footer-social-instagram" style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); box-shadow: 0 0 18px rgba(220, 39, 67, 0.7), 0 0 8px rgba(240, 148, 51, 0.5);" aria-label="GJS Multi Specialty Hospital on Instagram" title="Follow GJS Hospital on Instagram">
+                <svg class="w-5 h-5 flex-shrink-0 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+              <a href="https://www.facebook.com/share/1B22JY9zCU/" target="_blank" rel="noopener noreferrer" class="footer-social-btn footer-social-facebook" style="background: #1877F2; box-shadow: 0 0 18px rgba(24, 119, 242, 0.7), 0 0 8px rgba(56, 189, 248, 0.5);" aria-label="GJS Multi Specialty Hospital on Facebook" title="Follow GJS Hospital on Facebook">
+                <svg class="w-5 h-5 flex-shrink-0 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                </svg>
+              </a>
+              <a href="https://youtube.com/channel/UCpOsSpIDLx70e1oTWpr4c9Q" target="_blank" rel="noopener noreferrer" class="footer-social-btn footer-social-youtube" style="background: linear-gradient(135deg, #FF0000 0%, #CC0000 100%); box-shadow: 0 0 18px rgba(255, 0, 0, 0.65), 0 0 8px rgba(239, 68, 68, 0.45);" aria-label="Visit our YouTube channel" title="Visit our YouTube channel">
+                <svg class="w-5 h-5 flex-shrink-0 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="text-white font-bold text-sm tracking-wider uppercase font-heading">Navigation</h4>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+            <li><a href="doctors.html" class="text-blue-400 font-semibold hover:text-white transition-colors">Our Doctors</a></li>
+            <li><a href="facilities.html" class="hover:text-white transition-colors">Hospital Facilities</a></li>
+            <li><a href="specialities.html" class="hover:text-white transition-colors">Medical Specialities</a></li>
+            <li><a href="index.html#insurance" class="hover:text-white transition-colors">Cashless Treatment</a></li>
+            <li><a href="gallery.html" class="hover:text-white transition-colors">Photo Gallery</a></li>
+            <li><a href="blog.html" class="hover:text-white transition-colors">Health Blog</a></li>
+            <li><a href="contact.html" class="hover:text-white transition-colors">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="text-white font-bold text-sm tracking-wider uppercase font-heading">Specialities</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+            <li>General Medicine &amp; Surgery</li>
+            <li>Pediatrics &amp; Orthopaedics</li>
+            <li>Gynaecology &amp; Obstetrics</li>
+            <li>Cardiology &amp; Pulmonology</li>
+            <li>Neurology &amp; Nephrology</li>
+            <li>ENT &amp; Ophthalmology</li>
+            <li>Urology &amp; Gastroenterology</li>
+            <li>Geriatrics &amp; Endocrinology</li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="text-white font-bold text-sm tracking-wider uppercase font-heading">Hospital Contact</h4>
+          <div class="space-y-2 text-xs sm:text-sm text-slate-400">
+            <p class="leading-relaxed">
+              MIG-223, Opp. ICICI Bank, Mithilapuri VUDA Colony, Madhurawada, Visakhapatnam, Andhra Pradesh 530041
+            </p>
+            <p>
+              <strong class="text-white">Phone:</strong> <br />
+              <a href="tel:7981225781" class="text-blue-400 font-bold hover:underline">7981225781</a>
+            </p>
+            <p>
+              <strong class="text-white">Email:</strong> <br />
+              <a href="mailto:gjshospitalvizag@gmail.com" class="text-blue-400 hover:underline">gjshospitalvizag@gmail.com</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 GJS Multi Specialty Hospital. All rights reserved.</p>
+        <p class="text-center sm:text-right">
+          <a href="privacy.html" class="hover:underline">Privacy Policy</a>
+          <span class="mx-2">|</span>
+          <a href="terms.html" class="hover:underline">Terms of Use</a>
+          <span class="mx-2">|</span>
+          <span>Powered by Win Win</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="scroll-top" aria-label="Scroll to top of page">
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
+
+  <script src="assets/translations.js?v=20261124_doc5"></script>
+  <script src="assets/script.js?v=20261124_doc5"></script>
+
+  <!-- ===================== MOBILE FLOATING QUICK BAR ===================== -->
+  <div class="mobile-quickbar" role="toolbar" aria-label="Quick Actions">
+    <a href="tel:7981225781" class="mobile-quickbar-btn call-emergency" aria-label="Call Emergency 24/7">
+      <i data-lucide="phone-call" class="w-4 h-4"></i>
+      <span>24/7 Emergency: 7981225781</span>
+    </a>
+    <a href="#doctor-enquiry" class="mobile-quickbar-btn book-appointment" aria-label="Enquiry">
+      <i data-lucide="calendar" class="w-4 h-4"></i>
+      <span class="text-xs">Enquiry</span>
+    </a>
+  </div>
+
+</body>
+</html>

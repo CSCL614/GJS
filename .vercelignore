@@ -1,0 +1,16 @@
+node_modules
+scratch
+__MACOSX
+.git
+.github
+*.log
+server.js
+test-*.js
+audit-*.js
+optimize-*.js
+update-carousels.js
+verify-*.js
+download-assets.js
+package.json
+package-lock.json
+IMAGE-MANIFEST.md

@@ -1,0 +1,204 @@
+{
+  "title": "Home - Advanced Brain, Spine & Neurological Care | Brain Spine & Neuro Clinic",
+  "libs": {
+    "hasGSAP": false,
+    "hasAOS": false,
+    "hasLenis": false,
+    "hasFramerMotion": true,
+    "bodyClass": "bg-[#FCFAF5] text-[#242424] antialiased selection:bg-[#F5E7BF] selection:text-[#242424]",
+    "rootHTML": "<div class=\"flex flex-col min-h-screen w-full min-w-0 overflow-x-clip bg-[#FCFAF5]\"><header class=\"sticky top-0 z-50 w-full shadow-sm bg-white/95 backdrop-blur-md border-b border-amber-200/80 transition-colors\"><div class=\"bg-[#060d1a] text-slate-200 text-xs py-1.5 sm:py-2 px-3 sm:px-6 lg:px-10 xl:px-14 border-b border-amber-500/20 w-full\"><div class=\"w-full flex items-center justify-between gap-2 flex-nowrap\"><div class=\"hidden sm:flex items-center gap-2 sm:gap-4 shrink min-w-0\"><a href=\"tel:9908981669\" class=\"inline-flex items-center gap-1.5 text-rose-300 font-semibold hover:text-white transition-colors whitespace-nowrap text-xs shrink-0\" title=\"Emergency Helpline\"><span class=\"w-2 h-2 rounded-full bg-rose-500 animate-ping shrink-0\"></span><span>24/7 Helpline: 108 / 9908981669</span></a><span class=\"hidden md:inline-flex items-center gap-1.5 text-amber-200/80 whitespace-nowrap\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-clock w-3.5 h-3.5 text-amber-400 shrink-0\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 6v6l4 2\"></path></svg><span>Gumchi Junction: 24×7 Emergency Available </span></span><a href=\"tel:9908981669\" class=\"inline-flex items-center gap-1.5 text-amber-300 hover:text-white font-semibold transition-colors whitespace-nowrap\" title=\"Call Clinic Reception\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-phone-call w-3.5 h-3.5 text-amber-400 shrink-0\" aria-hidden=\"true\"><path d=\"M13 2a9 9 0 0 1 9 9\"></path><path d=\"M13 6a5 5 0 0 1 5 5\"></path><path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0"
+  },
+  "keyframesCount": 17,
+  "keyframes": [
+    "@keyframes ping { \n  75%, 100% { opacity: 0; transform: scale(2); }\n}",
+    "@keyframes pulse { \n  50% { opacity: 0.5; }\n}",
+    "@keyframes spin { \n  100% { transform: rotate(360deg); }\n}",
+    "@keyframes emblem-float { \n  0%, 100% { transform: translateY(0px) rotate(0deg); }\n  50% { transform: translateY(-9px) rotate(0.6deg); }\n}",
+    "@keyframes emblem-aura-pulse { \n  0%, 100% { opacity: 0.65; transform: scale(0.93); }\n  50% { opacity: 0.95; transform: scale(1.06); }\n}",
+    "@keyframes emblem-ring-pulse-1 { \n  0% { opacity: 0.45; transform: scale(0.82); }\n  65% { opacity: 0.2; }\n  100% { opacity: 0; transform: scale(1.18); }\n}",
+    "@keyframes emblem-ring-pulse-2 { \n  0% { opacity: 0.35; transform: scale(0.88); }\n  60% { opacity: 0.15; }\n  100% { opacity: 0; transform: scale(1.26); }\n}",
+    "@keyframes emblem-ring-rotate-cw { \n  0% { transform: rotate(0deg); }\n  100% { transform: rotate(360deg); }\n}",
+    "@keyframes emblem-ring-rotate-ccw { \n  0% { transform: rotate(360deg); }\n  100% { transform: rotate(0deg); }\n}",
+    "@keyframes emblem-particle-float { \n  0% { opacity: 0; transform: translate(0px) scale(0.6); }\n  25% { opacity: 0.85; }\n  75% { opacity: 0.6; }\n  100% { transform: translate(var(--p-dx,10px), var(--p-dy,-36px)) scale(1.1); opacity: 0; }\n}",
+    "@keyframes emblem-shimmer-sweep { \n  0% { opacity: 0; transform: translate(-150%) rotate(25deg); }\n  15% { opacity: 0.7; }\n  32% { opacity: 0; transform: translate(150%) rotate(25deg); }\n  100% { opacity: 0; transform: translate(150%) rotate(25deg); }\n}",
+    "@keyframes mobile-glow-gold { \n  0%, 100% { border-color: rgba(201, 149, 36, 0.6); box-shadow: rgba(201, 149, 36, 0.4) 0px 0px 12px, rgba(245, 231, 191, 0.3) 0px 0px 4px; }\n  50% { border-color: rgba(201, 149, 36, 0.95); box-shadow: rgba(201, 149, 36, 0.8) 0px 0px 24px, rgba(255, 255, 255, 0.6) 0px 0px 8px; }\n}",
+    "@keyframes mobile-glow-rose { \n  0%, 100% { border-color: rgba(244, 63, 94, 0.5); box-shadow: rgba(244, 63, 94, 0.4) 0px 0px 10px, rgba(251, 113, 133, 0.3) 0px 0px 3px; }\n  50% { border-color: rgba(244, 63, 94, 0.95); box-shadow: rgba(244, 63, 94, 0.85) 0px 0px 22px, rgba(255, 255, 255, 0.7) 0px 0px 8px; }\n}",
+    "@keyframes mobile-glow-card { \n  0%, 100% { border-color: rgba(201, 149, 36, 0.35); box-shadow: rgba(201, 149, 36, 0.12) 0px 6px 20px -2px; }\n  50% { border-color: rgba(201, 149, 36, 0.65); box-shadow: rgba(201, 149, 36, 0.25) 0px 8px 30px -2px; }\n}",
+    "@keyframes mobile-aura-drop { \n  0%, 100% { filter: drop-shadow(rgba(201, 149, 36, 0.4) 0px 0px 8px); }\n  50% { filter: drop-shadow(rgba(201, 149, 36, 0.8) 0px 0px 18px); }\n}",
+    "@keyframes marquee-left-to-right { \n  0% { transform: translate(-50%); }\n  100% { transform: translate(0%, 0px); }\n}",
+    "@keyframes fadeIn { \n  0% { opacity: 0; transform: scale(0.97); }\n  100% { opacity: 1; transform: scale(1); }\n}"
+  ],
+  "animationClassesCount": 18,
+  "animationClasses": [
+    ".animate-ping { animation: 1s cubic-bezier(0, 0, 0.2, 1) 0s infinite normal none running ping; }",
+    ".animate-pulse { animation: 2s cubic-bezier(0.4, 0, 0.6, 1) 0s infinite normal none running pulse; }",
+    ".animate-spin { animation: 1s linear 0s infinite normal none running spin; }",
+    ".animate-emblem-float { animation: 6s ease-in-out 0s infinite normal none running emblem-float; }",
+    ".animate-emblem-aura { animation: 7s ease-in-out 0s infinite normal none running emblem-aura-pulse; }",
+    ".animate-emblem-pulse-1 { animation: 4.2s cubic-bezier(0.2, 0.8, 0.4, 1) 0s infinite normal none running emblem-ring-pulse-1; }",
+    ".animate-emblem-pulse-2 { animation: 4.2s cubic-bezier(0.2, 0.8, 0.4, 1) 2.1s infinite normal none running emblem-ring-pulse-2; }",
+    ".animate-emblem-rotate-cw { animation: 80s linear 0s infinite normal none running emblem-ring-rotate-cw; }",
+    ".animate-emblem-rotate-ccw { animation: 95s linear 0s infinite normal none running emblem-ring-rotate-ccw; }",
+    ".animate-emblem-shimmer { animation: 7s ease-in-out 0s infinite normal none running emblem-shimmer-sweep; }",
+    ".mobile-glow-gold { animation: 3s ease-in-out 0s infinite normal none running mobile-glow-gold; }",
+    ".mobile-glow-rose { animation: 2.4s ease-in-out 0s infinite normal none running mobile-glow-rose; }",
+    ".mobile-glow-card { animation: 4.5s ease-in-out 0s infinite normal none running mobile-glow-card; }",
+    ".mobile-glow-aura { animation: 3.5s ease-in-out 0s infinite normal none running mobile-aura-drop; }",
+    ".animate-marquee-ltr { will-change: transform; width: max-content; animation: 45s linear 0s infinite normal none running marquee-left-to-right; display: flex; }",
+    ".animate-marquee-ltr:hover, .animate-marquee-ltr-paused { animation-play-state: paused !important; }",
+    ".animate-fadeIn { animation: 0.25s cubic-bezier(0.16, 1, 0.3, 1) 0s 1 normal forwards running fadeIn; }",
+    ".hover\\:animate-none:hover { animation: auto ease 0s 1 normal none running none; }"
+  ],
+  "navLinks": [
+    {
+      "tag": "A",
+      "text": "24/7 Helpline: 108 / 9908981669",
+      "href": "tel:9908981669",
+      "class": "inline-flex items-center gap-1.5 text-rose-300 font-semibold hover:text-white transition-colors whitespace-nowrap text-xs shrink-0"
+    },
+    {
+      "tag": "A",
+      "text": "Call: +91 9908981669",
+      "href": "tel:9908981669",
+      "class": "inline-flex items-center gap-1.5 text-amber-300 hover:text-white font-semibold transition-colors whitespace-nowrap"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "class": "px-1.5 sm:px-2 py-0.5 rounded text-[10px] sm:text-xs transition-colors bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-bold shadow-xs"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "తెలుగు",
+      "href": null,
+      "class": "px-1.5 sm:px-2 py-0.5 rounded text-[10px] sm:text-xs transition-colors text-slate-300 hover:text-white"
+    },
+    {
+      "tag": "A",
+      "text": "Home",
+      "href": "/",
+      "class": "px-2.5 xl:px-3.5 py-2 rounded-xl text-xs xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-all bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 text-slate-950 font-black shadow-[0_0_16px_rgba(201,149,36,0.45)] border border-amber-300"
+    },
+    {
+      "tag": "A",
+      "text": "About Us",
+      "href": "/about",
+      "class": "px-2.5 xl:px-3.5 py-2 rounded-xl text-xs xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-all text-slate-700 hover:text-amber-900 hover:bg-amber-50/80"
+    },
+    {
+      "tag": "A",
+      "text": "Specialities & Treatments",
+      "href": "/specialities",
+      "class": "px-2.5 xl:px-3.5 py-2 rounded-xl text-xs xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-all text-slate-700 hover:text-amber-900 hover:bg-amber-50/80"
+    },
+    {
+      "tag": "A",
+      "text": "Facilities & Gallery",
+      "href": "/gallery",
+      "class": "px-2.5 xl:px-3.5 py-2 rounded-xl text-xs xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-all text-slate-700 hover:text-amber-900 hover:bg-amber-50/80"
+    },
+    {
+      "tag": "A",
+      "text": "Health Blog",
+      "href": "/blog",
+      "class": "px-2.5 xl:px-3.5 py-2 rounded-xl text-xs xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-all text-slate-700 hover:text-amber-900 hover:bg-amber-50/80"
+    },
+    {
+      "tag": "A",
+      "text": "Contact Us",
+      "href": "/contact",
+      "class": "px-2.5 xl:px-3.5 py-2 rounded-xl text-xs xl:text-sm font-semibold whitespace-nowrap shrink-0 transition-all text-slate-700 hover:text-amber-900 hover:bg-amber-50/80"
+    },
+    {
+      "tag": "A",
+      "text": "Emergency Care",
+      "href": "/emergency",
+      "class": "inline-flex items-center gap-1.5 px-3 xl:px-3.5 py-2.5 rounded-xl text-xs xl:text-sm font-bold whitespace-nowrap transition-all border bg-rose-50 hover:bg-rose-100 text-rose-700 border-rose-200/90 shadow-xs"
+    },
+    {
+      "tag": "A",
+      "text": "Book Appointment",
+      "href": "/appointment",
+      "class": "inline-flex items-center gap-2 px-3.5 xl:px-4 py-2.5 rounded-xl text-xs xl:text-sm font-black whitespace-nowrap bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 shadow-[0_0_20px_rgba(201,149,36,0.4)] hover:shadow-[0_0_30px_rgba(201,149,36,0.7)] border border-amber-300/80 transition-all transform active:scale-95 shrink-0"
+    },
+    {
+      "tag": "A",
+      "text": "Emergency Care",
+      "href": "/emergency",
+      "class": "sm:hidden inline-flex items-center gap-1 px-2 py-1 min-[360px]:px-2.5 min-[360px]:py-1.5 rounded-lg text-[11px] font-bold bg-gradient-to-r from-rose-50 to-rose-100/90 text-rose-700 border border-rose-300/90 mobile-glow-rose active:scale-95 whitespace-nowrap shadow-2xs"
+    },
+    {
+      "tag": "A",
+      "text": "Book an Appointment",
+      "href": "/appointment",
+      "class": "inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-black text-sm bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 shadow-[0_0_24px_rgba(201,149,36,0.5)] border border-amber-300/80 transition-all transform active:scale-95"
+    },
+    {
+      "tag": "A",
+      "text": "Explore Specialities",
+      "href": "/specialities",
+      "class": "inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm bg-white hover:bg-amber-50/80 text-slate-900 border-2 border-amber-400/70 hover:border-amber-600 shadow-sm shadow-amber-500/10 transition-all"
+    },
+    {
+      "tag": "A",
+      "text": "Clinical Specialties",
+      "href": "/doctors",
+      "class": "inline-flex items-center gap-1.5 text-xs font-bold text-[#A87512] hover:text-[#C99524] transition-colors group"
+    },
+    {
+      "tag": "A",
+      "text": "Book Consultation",
+      "href": "/appointment?doctor=Dr.%20Reddi%20Sankara%20Rao",
+      "class": "inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 shadow-md hover:-translate-y-0.5 active:scale-95 transition-all text-center"
+    },
+    {
+      "tag": "A",
+      "text": "Call Clinic",
+      "href": "tel:9908981669",
+      "class": "inline-flex items-center justify-center gap-1.5 px-4 py-3 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-white hover:bg-amber-50 text-[#242424] border border-[#E8D6A5] shadow-2xs hover:-translate-y-0.5 active:scale-95 transition-all text-center"
+    },
+    {
+      "tag": "A",
+      "text": "Explore Founder Profile",
+      "href": "/about",
+      "class": "inline-flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-sm md:text-base font-bold text-[#A87512] hover:text-[#C99524] transition-colors group pt-2 sm:pt-0"
+    },
+    {
+      "tag": "A",
+      "text": "View All",
+      "href": "/specialities",
+      "class": "inline-flex items-center gap-2 text-sm font-bold text-amber-800 hover:text-amber-950 self-start md:self-end"
+    },
+    {
+      "tag": "A",
+      "text": "4 Procedures",
+      "href": "/specialities/neurology",
+      "class": "block relative h-48 sm:h-52 w-full overflow-hidden bg-slate-900 cursor-pointer"
+    },
+    {
+      "tag": "A",
+      "text": "Neurology",
+      "href": "/specialities/neurology",
+      "class": "block group-hover:text-amber-800 transition-colors"
+    },
+    {
+      "tag": "A",
+      "text": "Learn More & Treatments",
+      "href": "/specialities/neurology",
+      "class": "inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:text-amber-950 group-hover:translate-x-1 transition-all"
+    },
+    {
+      "tag": "A",
+      "text": "Book a Consultation",
+      "href": "/appointment?speciality=Neurology",
+      "class": "text-xs font-semibold text-slate-600 hover:text-amber-700 transition-colors"
+    },
+    {
+      "tag": "A",
+      "text": "12 Procedures",
+      "href": "/specialities/neurosurgery",
+      "class": "block relative h-48 sm:h-52 w-full overflow-hidden bg-slate-900 cursor-pointer"
+    }
+  ]
+}
